@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    # main 由 Pages 调用本工作流，同一次验收直接提供官网下载包。
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+      pages:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows 安装器回归
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - run: node .github/Distribution/build.mjs
+
+  verify:
+    name: VSIX、双端安装器及归档验收
+    needs: windows
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - run: node --test .github/Distribution/release.test.mjs .github/Distribution/checks.test.mjs
+      - run: node .github/Distribution/build.mjs "${{ runner.temp }}/packages"
+      - name: 使用本次验收的双端安装包构建并测试官网
+        if: inputs.pages
+        shell: bash
+        working-directory: 官网/Src
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build -- --pages "$RUNNER_TEMP/pages" --installers "$RUNNER_TEMP/packages/JobsInlineAsk-installers.zip"
+          npm test -- "$RUNNER_TEMP/pages/index.html"
+      - name: 上传官网静态文件
+        if: inputs.pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/pages
+      - name: 向 Release 传递验收通过的压缩包
+        if: ${{ success() && inputs.release }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-installers
+          path: ${{ runner.temp }}/packages/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3

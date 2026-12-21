@@ -1,0 +1,32 @@
+# JobsInlineAsk 根目录及子目录忽略本地环境和 VS Code 扩展构建结果。
+# 访达文件与 npm 依赖。
+.DS_Store
+node_modules/
+# 环境变量只保存在本机，保留供协作者填写的 .env.example 样例。
+.env
+.env.*
+!.env.example
+# 证书和私钥由使用者单独配置。
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 本地项目技能与编译、调试、离线部署产物
+/.agents/skills/
+/发布包/
+/代码/项目依赖/*/发布包/
+/代码/项目依赖/*/.agents/skills/
+# 扩展安装包、日志、编译输出和测试用 VS Code 运行环境。
+*.vsix
+*.log
+out/
+.vscode-test/
+# Node.js 依赖与 Python 字节码缓存和代码索引。
+node_modules
+__pycache__/
+*.pyc
+.codegraph/
+
+# 各级项目报告仅保留在本机，含接入示例和内嵌依赖。
+项目相关报告/
