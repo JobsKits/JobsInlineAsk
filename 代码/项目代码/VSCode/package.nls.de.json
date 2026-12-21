@@ -1,0 +1,14 @@
+{
+  "description": "Codex ersetzt Fragezeichen am Zeilenende durch eine Erklärung auf Chinesisch. Mit Tab übernehmen.",
+  "ask": "Aktuelle Zeile erklären",
+  "accept": "Kommentar übernehmen",
+  "cancel": "Erklärung abbrechen",
+  "check": "Verbindung zu Codex prüfen",
+  "auto": "Nach Eingabe einer Markierung am Zeilenende automatisch eine Erklärung anfordern. Der Befehl bleibt auch bei deaktivierter Option verfügbar.",
+  "cli": "Absoluter Pfad zur ausführbaren Codex-Datei. Für die automatische Suche leer lassen.",
+  "model": "Optionaler Codex-Modellname. Leer lassen, damit die CLI das Modell auswählt.",
+  "context": "Anzahl der zu sendenden vorherigen Zeilen (0 bis 8, Standard 2). Steht die Markierung in einer eigenen Zeile, wird die Zeile direkt darüber zusätzlich gesendet.",
+  "pause": "Automatische Erklärungen pausieren",
+  "resume": "Automatische Erklärungen fortsetzen",
+  "revoke": "Berechtigungen zurücksetzen"
+}

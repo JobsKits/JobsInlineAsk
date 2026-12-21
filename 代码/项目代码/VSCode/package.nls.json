@@ -1,0 +1,14 @@
+{
+  "description": "Use Codex to turn question marks at the end of a line into a Chinese explanation. Press Tab to accept.",
+  "ask": "Explain Current Line",
+  "accept": "Accept Comment",
+  "cancel": "Cancel Explanation",
+  "check": "Check Codex Connection",
+  "auto": "Request an explanation when you type a marker at the end of a line. You can still use the command when this is off.",
+  "cli": "Absolute path to the Codex executable. Leave blank for automatic detection.",
+  "model": "Optional Codex model name. Leave blank to let the CLI choose.",
+  "context": "Number of preceding lines to send (0–8, default 2). A marker on its own line also sends the line directly above it.",
+  "pause": "Pause Automatic Explanations",
+  "resume": "Resume Automatic Explanations",
+  "revoke": "Reset Permissions"
+}

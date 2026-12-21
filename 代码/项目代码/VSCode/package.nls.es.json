@@ -1,0 +1,14 @@
+{
+  "description": "Codex sustituye los signos de interrogación al final de la línea por una explicación en chino. Pulsa Tab para aceptar.",
+  "ask": "Explicar la línea actual",
+  "accept": "Aceptar el comentario",
+  "cancel": "Cancelar la explicación",
+  "check": "Comprobar la conexión con Codex",
+  "auto": "Solicitar una explicación al escribir un marcador al final de la línea. El comando sigue disponible aunque desactives esta opción.",
+  "cli": "Ruta absoluta del ejecutable de Codex. Deja el campo en blanco para detectarlo automáticamente.",
+  "model": "Nombre del modelo de Codex (opcional). Deja el campo en blanco para que lo elija la CLI.",
+  "context": "Número de líneas anteriores que se envían (de 0 a 8, 2 de forma predeterminada). Si el marcador ocupa su propia línea, se envía además la línea inmediatamente anterior.",
+  "pause": "Pausar las explicaciones automáticas",
+  "resume": "Reanudar las explicaciones automáticas",
+  "revoke": "Restablecer permisos"
+}

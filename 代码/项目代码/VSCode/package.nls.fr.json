@@ -1,0 +1,14 @@
+{
+  "description": "Codex remplace les points d’interrogation en fin de ligne par une explication en chinois. Appuyez sur Tab pour accepter.",
+  "ask": "Expliquer la ligne actuelle",
+  "accept": "Accepter le commentaire",
+  "cancel": "Annuler l’explication",
+  "check": "Vérifier la connexion à Codex",
+  "auto": "Demander une explication dès la saisie d’un marqueur en fin de ligne. La commande reste disponible si cette option est désactivée.",
+  "cli": "Chemin absolu de l’exécutable Codex. Laissez vide pour le détecter automatiquement.",
+  "model": "Nom du modèle Codex (facultatif). Laissez vide pour confier le choix à la CLI.",
+  "context": "Nombre de lignes précédentes à envoyer (de 0 à 8, 2 par défaut). Si le marqueur est seul sur sa ligne, la ligne juste au-dessus est envoyée en plus.",
+  "pause": "Suspendre les explications automatiques",
+  "resume": "Reprendre les explications automatiques",
+  "revoke": "Réinitialiser les autorisations"
+}

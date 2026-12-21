@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "files": [
+    "README.md",
+    "TODO/TODO.md",
+    "代码/接入示例/README.md",
+    "代码/项目代码/VSCode/README.md",
+    "官网/README.md",
+    "测试/VSCode/README.md",
+    "测试/安装/README.md",
+    "部署/MacOS/README.md",
+    "部署/README.md",
+    "部署/WindowsOS/README.md",
+    "需求/README.md",
+    ".jobs-markdown-toc/README.md"
+  ],
+  "countOnly": []
+}

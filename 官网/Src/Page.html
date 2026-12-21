@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jobs Inline Ask · 在 VS Code 行尾提问</title>
+  <meta name="description" content="在代码行尾写下 // ??，原地预览中文解释。试用 Jobs Inline Ask，下载 MacOS 和 Windows 版 VS Code 安装包。">
+  <link rel="stylesheet" href="./Style.css">
+  <script defer src="./App.js"></script>
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="主导航">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">//?</span>Jobs Inline Ask</a>
+      <div class="links">
+        <a href="#demo">互动演示</a>
+        <a href="#install">安装指南</a>
+        <a href="#databases">数据与隐私</a>
+        <a href="#diagrams">工作原理</a>
+      </div>
+      <a class="button dark" href="./JobsInlineAsk-installers.zip" download>
+        <span class="download" aria-hidden="true">↓</span>下载安装包
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <div class="intro">
+        <div class="edition">VS Code 扩展 <span>v{{version}}</span></div>
+        <h1>读不懂这行？<br>在行尾问一问<span class="caret" aria-hidden="true"></span></h1>
+        <p>在代码后输入 <code>// ??</code>，就能预览中文解释。<br>按 <kbd>Tab</kbd> 写入注释，按 <kbd>Esc</kbd> 保留原文。</p>
+        <div class="row">
+          <a href="#demo" class="button primary" id="try"><span class="play" aria-hidden="true"></span>试一试</a>
+          <a href="#install" class="button outline">查看安装指南</a>
+        </div>
+      </div>
+      <figure>
+        <div id="stage">
+          <div class="fallback" aria-label="示例键盘">
+            <button data-key="symbol" aria-label="问名称">//</button>
+            <button data-key="line" aria-label="问整行">??</button>
+            <button data-key="detail" aria-label="问细节">???</button>
+            <button data-key="cancel">Esc</button>
+            <button data-key="accept">Tab ⇥</button>
+          </div>
+          <canvas id="keys" tabindex="0" aria-label="示例键盘。方向键旋转，Home 复位，空格提问，预览时 Tab 接受，Esc 取消。" hidden></canvas>
+        </div>
+        <figcaption><span id="stage-tip">点按键帽试用</span><button id="reset" type="button" title="复位键盘" aria-label="复位键盘" hidden>↺</button></figcaption>
+      </figure>
+    </div>
+
+    <section id="demo" class="wrap" aria-label="行尾提问互动演示">
+      <div class="editor">
+        <div class="toolbar">
+          <span class="lights" aria-hidden="true"></span>
+          <span class="filename"><b>JS</b> welcome.js</span>
+          <span class="local">本地演示<span>，不调用模型</span></span>
+        </div>
+        <div class="modes" role="group" aria-label="选择提问方式">
+          <button data-key="line" aria-pressed="true"><code>// ??</code> 问整行</button>
+          <button data-key="symbol" aria-pressed="false"><code>// trim?</code> 问名称</button>
+          <button data-key="detail" aria-pressed="false"><code>// ???</code> 问细节</button>
+        </div>
+        <div id="code" tabindex="0" role="group" aria-label="示例代码，按空格提问，出现预览后可按 Tab 接受或 Esc 取消">
+          <div><span><i>function</i> <b>welcome</b>(user) {</span></div>
+          <div class="current"><span>  <i>const</i> name = user?.name?.<b>trim</b>() || <em>'访客'</em>; <span id="comment">// ??</span><span id="answer"></span></span></div>
+          <div><span>  <i>return</i> <em>'你好，'</em> + name;</span></div>
+          <div><span>}</span></div>
+        </div>
+        <div class="controls">
+          <span id="status" role="status">选择一种问法，试试行尾预览。</span>
+          <div class="row">
+            <button id="ask" class="button">预览解释</button>
+            <button id="accept" class="button" hidden><kbd>Tab</kbd> 接受</button>
+            <button id="cancel" class="button" hidden><kbd>Esc</kbd> 取消</button>
+          </div>
+        </div>
+      </div>
+      <noscript>演示需要 JavaScript。安装后在编辑器行尾输入 // ??，等待解释后按 Tab 接受。</noscript>
+    </section>
+
+    <section id="install" class="wrap split">
+      <div>
+        <h2>装进你的编辑器</h2>
+        <p>MacOS 和 Windows 共用一个安装包。<br>请先安装 <a href="https://code.visualstudio.com/download">VS Code 桌面稳定版</a> 1.96.0 或更高版本。</p>
+        <a class="button primary" href="./JobsInlineAsk-installers.zip" download><span class="download" aria-hidden="true">↓</span>下载 v{{version}} · ZIP</a>
+        <details><summary>核对 SHA-256</summary><code>{{sha256}}</code></details>
+      </div>
+      <ol>
+        <li><h3>解压后打开「部署」文件夹</h3>
+          <p>保留全部子目录，双击与你的系统对应的快捷入口，按回车确认。</p>
+          <div class="platforms" role="group" aria-label="安装系统">
+            <button aria-pressed="true" data-platform="mac">MacOS</button><button aria-pressed="false" data-platform="win">Windows</button>
+          </div>
+          <code id="filename">【MacOS】双击安装（快捷入口）.command</code>
+          <p id="platform-note">在终端查看安装结果。已安装同版或更高版本时会保留。</p>
+        </li>
+        <li><h3>检查 Codex 连接</h3>
+          <p>按提示安装并登录 <a href="https://developers.openai.com/codex/cli/">Codex CLI</a>。打开受信任的本地项目，在命令面板运行「Jobs Inline Ask: 检查 Codex 连接」。</p>
+        </li>
+        <li><h3>在代码后问第一句</h3>
+          <p>输入 <code>// ??</code> 后让光标停在问号后面，确认发送范围。已有标记可右键选「解释当前行」。看到灰字后再按 <kbd>Tab</kbd>。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap split" id="databases">
+      <div>
+        <h2>数据库与版本</h2>
+        <p>扩展 v{{version}} 没有独立业务数据库。官网演示使用固定示例，刷新即复位。</p>
+      </div>
+      <div class="notes">
+        <h3>哪些内容会发送？</h3>
+        <p>真实提问经本机 Codex CLI 发送，消耗登录账号的额度。默认包含语言、目标代码和前两行。按名称提问还可能附带工作区内的定义片段。请勿发送敏感代码。</p>
+        <h3>哪些内容会留下？</h3>
+        <p>等待状态与预览只在内存中。接受后，解释成为编辑器里的普通注释，随文件保存。工作区授权与代理选择由 VS Code 管理，可通过扩展命令撤销。登录凭据由 CLI 管理。</p>
+        <h3>运行环境</h3>
+        <p>扩展实测 VS Code 1.150.0 与 Codex CLI 0.177.4。Windows 入口需要 PowerShell 5.1 或更高版本，原生双击仍待实机验证。官网键盘使用 Three.js {{three}}，关闭 WebGL 也能试用。</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="diagrams">
+      <div class="diagram-head">
+        <h2>工作原理</h2>
+        <div class="row">
+          <select id="diagram-choice" aria-label="选择流程图">
+            <option value="0">问答流程</option><option value="1">MacOS 安装</option><option value="2">Windows 安装</option>
+          </select>
+          <button data-zoom="out" aria-label="缩小">−</button>
+          <button data-zoom="in" aria-label="放大">+</button>
+          <button data-zoom="fit">适屏</button>
+        </div>
+      </div>
+      <div id="diagram-viewport" tabindex="0" aria-label="流程图，方向键平移，加减键缩放，Home 适屏">{{figures}}</div>
+      <p>拖动平移，滚轮、鼠标中键上下拖动或双指捏合缩放。图源见项目 README 中的安装流程和模块与核心流程。</p>
+    </section>
+  </main>
+  <footer id="bottom"><div class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true">//?</span>Jobs Inline Ask</a><a href="#databases">数据库与版本</a></div></footer>
+  <aside hidden aria-label="快速定位"><a href="#top" aria-label="回到顶部">↑</a><a href="#bottom" aria-label="到底部">↓</a></aside>
+</body>
+</html>

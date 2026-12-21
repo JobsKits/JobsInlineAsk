@@ -1,0 +1,57 @@
+{
+  "name": "jobs-inline-ask",
+  "displayName": "Jobs Inline Ask",
+  "publisher": "JobsKits",
+  "version": "1.0.1",
+  "description": "%description%",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "vscode": "^1.96.0" },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "scripts": {
+    "test": "node --test ../../../测试/VSCode/*.test.js",
+    "package": "npx --yes --package=@vscode/vsce@4.1.1 vsce package --no-dependencies --skip-license --allow-missing-repository --out ../../../部署/公共组件/JobsInlineAsk/JobsInlineAsk.vsix && node Tools/Release.cjs"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "jobsInlineAsk.ask", "title": "%ask%", "category": "Jobs Inline Ask" },
+      { "command": "jobsInlineAsk.check", "title": "%check%", "category": "Jobs Inline Ask" },
+      { "command": "jobsInlineAsk.accept", "title": "%accept%", "category": "Jobs Inline Ask", "enablement": "jobsInlineAsk.preview" },
+      { "command": "jobsInlineAsk.cancel", "title": "%cancel%", "category": "Jobs Inline Ask", "enablement": "jobsInlineAsk.active" },
+      { "command": "jobsInlineAsk.pause", "title": "%pause%", "category": "Jobs Inline Ask" },
+      { "command": "jobsInlineAsk.resume", "title": "%resume%", "category": "Jobs Inline Ask" },
+      { "command": "jobsInlineAsk.revoke", "title": "%revoke%", "category": "Jobs Inline Ask" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "jobsInlineAsk.ask", "when": "editorTextFocus && !editorReadonly", "group": "1_modification@20" }
+      ],
+      "commandPalette": [
+        { "command": "jobsInlineAsk.pause", "when": "config.jobsInlineAsk.auto" },
+        { "command": "jobsInlineAsk.resume", "when": "!config.jobsInlineAsk.auto" },
+        { "command": "jobsInlineAsk.accept", "when": "jobsInlineAsk.preview" },
+        { "command": "jobsInlineAsk.cancel", "when": "jobsInlineAsk.active" }
+      ]
+    },
+    "keybindings": [
+      { "command": "jobsInlineAsk.accept", "key": "tab", "when": "jobsInlineAsk.preview && editorTextFocus && !editorReadonly && !editorTabMovesFocus && !suggestWidgetVisible && !inSnippetMode" },
+      { "command": "jobsInlineAsk.cancel", "key": "escape", "when": "jobsInlineAsk.active && editorTextFocus" }
+    ],
+    "configuration": {
+      "title": "Jobs Inline Ask",
+      "properties": {
+        "jobsInlineAsk.auto": { "type": "boolean", "default": true, "scope": "application", "description": "%auto%" },
+        "jobsInlineAsk.contextLines": { "type": "integer", "minimum": 0, "maximum": 8, "default": 2, "scope": "application", "description": "%context%" },
+        "jobsInlineAsk.cliPath": { "type": "string", "default": "", "scope": "machine", "description": "%cli%" },
+        "jobsInlineAsk.model": { "type": "string", "default": "", "scope": "application", "description": "%model%" }
+      }
+    }
+  }
+}
