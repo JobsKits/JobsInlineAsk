@@ -52,6 +52,6 @@ npm test
 ## 三、<span id="delivery">交付与验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 仅将 `index.html`、`Style.css`、`App.js`、`JobsInlineAsk-installers.zip` 放在同一目录即可独立使用。静态托管时保持相对位置，更新或撤下时按这四份文件一起处理。
-- [浏览器回归](./Src/verify.mjs)使用 Playwright Core 1.56.1 和本机 Chrome，覆盖文件直开、三维交互、静态回退、安装切换、下载摘要、流程图和长页面定位。实测范围及尚未验证的项目见[资产盘点](../项目相关报告/资产盘点.md#website)。
+- [浏览器回归](./Src/verify.mjs)使用 Playwright Core 1.56.1 和本机 Chrome，覆盖文件直开、三维交互、静态回退、安装切换、下载摘要、流程图和长页面定位。实测范围及尚未验证的项目见[资产盘点](../.项目相关报告/资产盘点.md#website)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

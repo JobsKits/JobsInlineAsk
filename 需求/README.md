@@ -49,12 +49,12 @@
 | 本机使用 | 交付可安装 VSIX、可编辑源码、中文接入文档和离线测试 |
 | [项目官网](../官网/index.html) | 用 [**Three.js**](https://threejs.org/) 展示可操作的提问、接受与取消，提供 MacOS 和 Windows 安装包 |
 
-平台选择为桌面版 [**Visual Studio Code**](https://code.visualstudio.com) 原生扩展，使用用户本机 [**Codex**](https://openai.com/codex) CLI。自动触发延时、授权范围、上下文上限和代理选择是本版实现决策。实测与待核项见[资产盘点](../项目相关报告/资产盘点.md)。
+平台选择为桌面版 [**Visual Studio Code**](https://code.visualstudio.com) 原生扩展，使用用户本机 [**Codex**](https://openai.com/codex) CLI。自动触发延时、授权范围、上下文上限和代理选择是本版实现决策。实测与待核项见[资产盘点](../.项目相关报告/资产盘点.md)。
 
 ## 三、<span id="website">官网交互与验收</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 官网面向首次使用扩展的开发者。采用可按压的三维键帽与示例编辑器，先试问，再按系统查看安装步骤。手机与桌面共用页面，窄屏依次显示介绍、键盘和示例。
 - 演示只处理固定样例，不读取工作区、不提交模型请求。预览前取消、切换问法、接受后重试均需保持原代码。图形上下文丢失或浏览器不支持三维绘制时仍可操作。
-- [数据库与版本](../官网/index.html#databases)区分页面内存、编辑器设置、源文件和 CLI 登录。检查[双端安装流程与问答流程](../官网/index.html#diagrams)、安装包版本和摘要，结果见[官网验收](../项目相关报告/资产盘点.md#website)。
+- [数据库与版本](../官网/index.html#databases)区分页面内存、编辑器设置、源文件和 CLI 登录。检查[双端安装流程与问答流程](../官网/index.html#diagrams)、安装包版本和摘要，结果见[官网验收](../.项目相关报告/资产盘点.md#website)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

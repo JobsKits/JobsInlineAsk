@@ -22,9 +22,9 @@
 
 在访达中双击入口，按回车安装。输入其他内容再回车可取消。脚本会使用 [**Visual Studio Code**](https://code.visualstudio.com/download) 稳定版，支持安装在「应用程序」目录的版本，无需手工添加 `code` 命令。
 
-如系统禁止打开脚本，请从可信来源重新取得完整安装包，或在编辑器扩展面板选择「从 VSIX 安装」。系统临时目录中以 `JobsInlineAsk-` 开头的文件记录安装步骤，确切位置见启动提示。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装和首次使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+如系统禁止打开脚本，请从可信来源重新取得完整安装包，或在编辑器扩展面板选择「从 VSIX 安装」。系统临时目录中以 `JobsInlineAsk-` 开头的文件记录安装步骤，确切位置见启动提示。
 
 ```mermaid
 flowchart TD

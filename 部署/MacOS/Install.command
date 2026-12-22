@@ -539,14 +539,20 @@ typeset -g RED='' BLUE='' GREEN='' RESET='' LINK=''
 # 提示与日志共用正文，授权及登录输出不写入日志。
 message() {
   local color="$1" line="$2"
-  printf '%s%s%s\n' "$color" "$line" "$RESET"
+  if [[ -t 1 && -n "$color" && -z "${NO_COLOR+x}" && "${TERM:-dumb}" != dumb &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+      ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
+    printf '%s%s%s\n' "$color" "$line" $'\033[0m'
+  else
+    print -r -- "$line"
+  fi
   if [[ -n "$LOG_FILE" ]]; then
     print -r -- "$line" >> "$LOG_FILE" || return 1
   fi
 }
 
 failed() {
-  message "$RED" "✖ $1" >&2
+  message $'\033[1;31m' "✖ $1" >&2
   return "${2:-1}"
 }
 

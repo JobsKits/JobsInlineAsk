@@ -23,7 +23,31 @@ const pageFor = async (width, height, hasTouch = false) => {
   })
   return page
 }
+async function verifyNavigation(page) {
+  const {sections, links, invalidLinks} = await page.evaluate(() => {
+    const sections = [...document.querySelectorAll('main > section:not(.hero)')].map(section => ({
+      id: section.id,
+      title: section.querySelector('h2')?.textContent.trim() || section.getAttribute('aria-label')
+    }))
+    const links = [...document.querySelectorAll('header nav a[href^="#"]:not([href="#top"])')].map(a => ({
+      id: a.hash.slice(1),
+      title: a.innerText.trim(),
+      visible: a.getClientRects().length > 0,
+      targets: document.querySelectorAll(a.hash).length
+    }))
+    const invalidLinks = [...document.links].filter(link => {
+      if (link.hasAttribute('download')) return false
+      if (!/^https?:$/.test(link.protocol) || link.origin === location.origin) return false
+      return link.target !== '_blank' || !link.relList.contains('noopener') || link.relList.contains('opener')
+    }).map(link => link.href)
+    return {sections, links, invalidLinks}
+  })
+  assert.deepEqual(invalidLinks, [], '外链应在新标签页打开并隔离来源窗口')
+  assert(sections.length && sections.every(({id, title}) => id && title))
+  assert.deepEqual(links, sections.map(section => ({...section, visible: true, targets: 1})))
+}
 const fits = async page => {
+  await verifyNavigation(page)
   assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth))
   assert(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].every(a => document.getElementById(a.hash.slice(1)))))
 }

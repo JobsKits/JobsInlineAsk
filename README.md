@@ -10,14 +10,15 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
-- [一、接入和首次授权](#start)
-- [二、提问方式](#questions)
-- [三、网络和隐私](#privacy)
-- [四、设置和常见问题](#help)
-- [五、源码、构建和验证](#development)
-  - [5.1、持续集成与版本发布](#ci-release)
-- [六、模块与核心流程](#jobs-toc-heading-8)
-- [七、依赖与运行条件](#jobs-toc-heading-9)
+- [一、行尾提问示例](#product-capabilities)
+- [二、接入和首次授权](#start)
+- [三、提问方式](#questions)
+- [四、网络和隐私](#privacy)
+- [五、设置和常见问题](#help)
+- [六、源码、构建和验证](#development)
+  - [6.1、持续集成与版本发布](#ci-release)
+- [七、模块与核心流程](#jobs-toc-heading-9)
+- [八、依赖与运行条件](#jobs-toc-heading-10)
 
 </details>
 <!-- jobs-toc:end -->
@@ -30,8 +31,12 @@
 
 Jobs Inline Ask 让你在 [**Visual Studio Code**](https://code.visualstudio.com) 里直接提问，把中文解释保留为代码注释。
 
-- **GitHub Pages 官网**　[**https://jobskits.github.io/JobsInlineAsk/**](https://jobskits.github.io/JobsInlineAsk/)
 - **支持平台**　[**MacOS**](https://www.apple.com/macos/) 和 [**Windows**](https://www.microsoft.com/windows/) 的桌面版 VS Code 稳定版 1.96.0 及以上。MacOS 已实测安装和问答，Windows 安装脚本已做隔离测试，原生双击待验。
+
+## 一、<span id="product-capabilities">行尾提问示例</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- **GitHub Pages 官网**　[**https://jobskits.github.io/JobsInlineAsk/**](https://jobskits.github.io/JobsInlineAsk/)
+
 - **[离线预览](./官网/index.html)**　用 [**Three.js**](https://threejs.org/) 键盘试问整行或指定名称，预览、接受或取消示例注释。演示在浏览器本地运行，不调用模型。[数据库与版本](./官网/index.html#databases) · [官网构建与发布](./官网/README.md#pages)
 - 行尾输入 `// ？？` 问整行，输入 `//trOr？` 或 `// AdaptiveTheme??` 问指定名称。
 - 问号旁显示「请求中 · 3 秒 · Esc 取消」，秒数随等待时间更新。答案出现后按 `Tab` 写入，按 `Esc` 保留原文。
@@ -51,7 +56,7 @@ Text(trOr(TrKeys.initializationFailed, 'Startup failed')), // trOr 在尚未设�
 
 [接入和首次授权](#start) · [提问方式](#questions) · [数据范围](#privacy) · [常见问题](#help) · [源码和测试](#development)
 
-## 一、<span id="start">接入和首次授权</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 二、<span id="start">接入和首次授权</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 **安装 Jobs Inline Ask 1.0.1**
 
@@ -120,7 +125,7 @@ final name = user?.name ?? '游客';
 
 扩展先看用户指定的 CLI 绝对路径，再找 PATH、常见安装目录及 OpenAI 官方扩展内的 CLI。WindowsOS 还会查找 npm 对应的原生 `codex.exe`。侧栏聊天与 CLI 登录状态可能不同。插件不直接读取或保管登录凭证。
 
-## 二、<span id="questions">提问方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 三、<span id="questions">提问方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 你写的注释 | 解释对象 | 用途 |
 | --- | --- | --- |
@@ -146,7 +151,7 @@ Text(trOr(TrKeys.initializationFailed, 'Startup failed')),
 
 单行扫描会跳过常见字符串和已有注释。跨行字符串、模板、嵌入式语言和复杂块注释可能被误判。请核对预览后再接受。不要在敏感文件里测试。
 
-## 三、<span id="privacy">网络和隐私</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 四、<span id="privacy">网络和隐私</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 **发送前先看范围。** 通过 CLI 发起的请求会消耗当前账号的额度。插件构造的提问包含语言、目标代码和少量上文，按名称提问还可能附带名称及工作区内定义片段。默认不把项目路径、整份源文件或其他打开的标签页交给模型。
 
@@ -164,7 +169,7 @@ Text(trOr(TrKeys.initializationFailed, 'Startup failed')),
 - MacOS 若已开启指向本机回环地址的 HTTPS 代理且进程没有显式代理变量，可选「沿用系统代理」。这会改变本次 CLI 子进程的网络路径，请求经现有代理转发，代理异常可能令请求中断。「仅继承原环境」不额外注入代理变量。原有变量即使为空也保留。
 - `Esc` 可中止当前请求，子进程退出即结束本次代理注入。不更改系统网络或终端配置。命令面板「重置授权」会终止当前任务、清除该工作区的授权和代理选择。已发送的请求无法撤回。
 
-## 四、<span id="help">设置和常见问题</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 五、<span id="help">设置和常见问题</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 按 `⌘,` 或 `Ctrl+,` 搜索 `@ext:JobsKits.jobs-inline-ask`。以下四项在用户设置中维护。
 
@@ -185,9 +190,9 @@ Text(trOr(TrKeys.initializationFailed, 'Startup failed')),
 | 灰字太长，或 Tab 被其他补全占用 | 悬停在标记或状态栏看全文。点击状态栏确认，或执行「接受注释」。灰字还没出现时 Tab 仍是编辑器原有操作 |
 | 想卸载 | 先运行「重置授权」，再从扩展面板卸载，或执行 `code --uninstall-extension JobsKits.jobs-inline-ask`。已接受的注释保留在自己的文件里 |
 
-## 五、<span id="development">源码、构建和验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 六、<span id="development">源码、构建和验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[插件说明](./代码/项目代码/VSCode/README.md) · [接入示例](./代码/接入示例/README.md) · [离线测试](./测试/VSCode/README.md) · [双端安装说明](./部署/README.md) · [安装器回归](./测试/安装/README.md) · [需求与范围](./需求/README.md) · [资产盘点与实测](./项目相关报告/资产盘点.md)
+[插件说明](./代码/项目代码/VSCode/README.md) · [接入示例](./代码/接入示例/README.md) · [离线测试](./测试/VSCode/README.md) · [双端安装说明](./部署/README.md) · [安装器回归](./测试/安装/README.md) · [需求与范围](./需求/README.md) · [资产盘点与实测](./.项目相关报告/资产盘点.md)
 
 从解压后的工程根目录进入插件工程，用本机 Node.js 和 npm 运行。测试使用内置测试框架，不联网。打包命令通过 npm 获取固定版 `@vscode/vsce`，输出至 `部署/公共组件/JobsInlineAsk/`，并同步生成 `release.json`。开发调试时在编辑器中单独打开 `代码/项目代码/VSCode`，按 `F5`。
 
@@ -199,16 +204,16 @@ npm run package
 
 2026-12-15 按 1.0.1 源码清点，7 个运行时 JS 文件共 977 行，6 个插件测试文件、45 项测试。插件提供 7 个命令、4 项设置、2 个条件快捷键、10 组界面语言。沿用编辑器界面，无独立页面、自建后端或运行时 npm 依赖。外部能力依赖 CLI 和语言服务，版本变化或未登录可能影响可用性。
 
-MacOS 已实测桌面版安装与升级，Dart 语言服务跨文件定位及模型请求已分别实测。WindowsOS 安装脚本已在 MacOS 的 PowerShell 7.7.1 跑过隔离测试，原生 Windows 双击与模型连接待核。详见[验证记录](./项目相关报告/资产盘点.md#verification)。
+MacOS 已实测桌面版安装与升级，Dart 语言服务跨文件定位及模型请求已分别实测。WindowsOS 安装脚本已在 MacOS 的 PowerShell 7.7.1 跑过隔离测试，原生 Windows 双击与模型连接待核。详见[验证记录](./.项目相关报告/资产盘点.md#verification)。
 
-### 5.1、<span id="ci-release">持续集成与版本发布</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### 6.1、<span id="ci-release">持续集成与版本发布</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 推送到 `main` 后，[Pages 工作流](./.github/workflows/Pages.yml)调用 [CI](./.github/workflows/CI.yml) 验收双端安装包，用同一提交的安装包构建官网。浏览器测试通过后自动发布到 [**GitHub Pages**](https://pages.github.com/)。首次启用和手动重发见[官网说明](./官网/README.md#pages)。
 - 其他分支推送、拉取请求和手动运行 CI 只执行插件回归、行尾解析压测及双端安装器测试。MacOS 和 Windows 共用本次新生成的 VSIX，旧安装包不参与打包。
 
 [Release 工作流](./.github/workflows/Release.yml) 在推送版本标签（如 `v1.2.3`）或手动指定同一提交的已有标签时调用完整 CI。所有检查通过后核对双端安装包 `JobsInlineAsk-installers.zip`，生成 `SHA256SUMS` 和 GitHub Release 草稿，待人工发布。详见[分发与验收](./.github/Distribution/README.md)。
 
-## <span id="jobs-toc-heading-8" data-jobs-toc="v2">六、模块与核心流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-9" data-jobs-toc="v2">七、模块与核心流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mermaid
 flowchart LR
@@ -226,7 +231,7 @@ flowchart LR
 
 没有独立后端。工作区只保留授权和网络选择。请求中状态、答案与计时器保存在内存中，不把进度提示写入源码。触发失败时保留标记，可在原行重试。
 
-## <span id="jobs-toc-heading-9" data-jobs-toc="v2">七、依赖与运行条件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-10" data-jobs-toc="v2">八、依赖与运行条件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 工具 | 要求或验证版本 | 用途和依据 |
 | --- | --- | --- |

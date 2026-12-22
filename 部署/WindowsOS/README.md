@@ -20,13 +20,13 @@
 
 [【WindowsOS】双击安装（快捷入口）.cmd](../【WindowsOS】双击安装（快捷入口）.cmd) · [接入与校验](../README.md) · [共用安装包](../公共组件/JobsInlineAsk/JobsInlineAsk.vsix)
 
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装和首次使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
 在文件资源管理器里先全部解压至本地，再双击入口，按回车安装。输入其他内容再回车可取消。需要 [**Visual Studio Code**](https://code.visualstudio.com/download) 稳定版和 Windows PowerShell 5.1。支持用户安装和系统安装，安装器会查找 x64 或 ARM64 对应的原生 `codex.exe`。可在 `jobsInlineAsk.cliPath` 中单独指定原生文件的绝对路径。
 
 入口会保留显式执行策略。仅当执行策略全部未配置且默认受限时，才对本次子进程使用 `RemoteSigned`。下载文件仍可能被拦截，此时可使用组织批准的签名版本或从扩展面板「从 VSIX 安装」。日志在 `%TEMP%`，文件名以 `JobsInlineAsk-WindowsOS-` 开头。
 
 仅确认安装缺失的 Codex CLI 后，默认公开 npm 源才通过 [Cloudflare](https://www.cloudflare.com/cdn-cgi/trace) 查询出口地区。仅明确为中国大陆时，才用实际包元数据比较官方源与 [npmmirror](https://developer.aliyun.com/mirror/npm)。大陆优先镜像，境外或未知只用官方源，慢速或故障时不探测大陆站点。两侧均可读取时要求版本与完整性摘要一致。显式配置和现有凭据不迁移，参数只对本次安装有效。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装和首次使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mermaid
 flowchart TD

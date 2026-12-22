@@ -22,10 +22,10 @@
 
 从[官网](https://jobskits.github.io/JobsInlineAsk/)下载时，按安装指南中的 SHA-256 核对 ZIP。从 Release 下载时，使用同一版本的 `SHA256SUMS`。校验通过后完整解压到新目录。
 
+## 一、<span id="usage">交付物与使用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
 - 推送 `main` 时，Pages 复用本次 CI 验收通过的双端安装包，重新构建并测试官网，成功后自动部署。
 - 其他分支推送、拉取请求和手动 CI 只执行检查。版本发布流程单独调用 CI，通过后核对资产清单、生成校验和并创建草稿。
-
-## 一、<span id="usage">交付物与使用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 `JobsInlineAsk-installers.zip` 包含 MacOS、WindowsOS 双击安装入口和一份共用 VSIX。请保留 `部署/` 完整目录，先安装桌面版 Visual Studio Code 1.96.0 或更高版本。
 

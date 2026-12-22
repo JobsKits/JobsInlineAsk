@@ -20,11 +20,11 @@
 
 在代码行尾输入 `//trOr？` 或 `// AdaptiveTheme??` 问一个名字，输入 `// ??` 问整行。问号旁会出现「请求中」和已等待的秒数。灰字答案出现后按 `Tab` 写入，按 `Esc` 取消。鼠标停在问号或状态栏上可看全文。
 
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、接入 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
 ```dart
 Text(trOr(TrKeys.initializationFailed, 'Startup failed')), //trOr？
 ```
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、接入 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 完整解压安装包，双击对应系统的「双击安装（快捷入口）」，按回车安装并检查 [**Codex**](https://openai.com/codex) 登录。在 [**Visual Studio Code**](https://code.visualstudio.com) 打开受信任的本地项目，确认编辑器选择了正确语言。首次选择「仅这一次」或「允许此工作区」。如检测到系统本机代理，可选择沿用或保留进程原有环境。
 

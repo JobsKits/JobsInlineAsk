@@ -148,8 +148,9 @@ aside { position: fixed; right: max(11px, env(safe-area-inset-right)); bottom: m
 aside a { display: grid; place-items: center; width: 38px; height: 40px; font-size: 19px }
 aside a + a { border-top: 1px solid var(--line) }
 @media (max-width: 982px) {
-  .links { gap: 18px; font-size: 14px }
-  .links a:last-child { display: none }
+  nav { flex-wrap: wrap; height: auto; padding-block: 14px 7px; row-gap: 7px }
+  .links { order: 3; width: 100%; justify-content: space-between; gap: 0 12px; font-size: 14px }
+  .links a { padding-block: 7px }
   .hero { grid-template-columns: 49% 51% }
   h1 { font-size: 5.8vw }
   .intro .button { min-width: 0; padding: 0 18px }
@@ -158,11 +159,10 @@ aside a + a { border-top: 1px solid var(--line) }
 }
 @media (max-width: 760px) {
   .wrap { width: min(89%, 560px) }
-  nav { height: 67px }
+  nav { padding-block: 12px 6px }
   .brand { font-size: 18px; gap: 8px }
   .mark { height: 31px; width: 34px; font-size: 17px }
   .dark { padding: 0 12px; min-height: 39px; font-size: 13px; gap: 7px }
-  .links { display: none }
   .hero, .split { display: flex; flex-direction: column; align-items: stretch; gap: 24px }
   .hero { padding: 40px 0 26px; text-align: center; gap: 17px }
   .edition, .intro .row { justify-content: center }
@@ -197,6 +197,9 @@ aside a + a { border-top: 1px solid var(--line) }
   footer .wrap { padding-right: 36px; padding-block: 24px }
   aside { right: 4px; bottom: max(10px, env(safe-area-inset-bottom)) }
   aside a { width: 32px; height: 36px }
+}
+@media (max-width: 470px) {
+  .links { display: grid; grid-template-columns: repeat(2, max-content); font-size: 13px }
 }
 @media (max-width: 380px) {
   .dark .download, .lights { display: none }

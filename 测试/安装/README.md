@@ -39,6 +39,6 @@ MacOS 用例在其他平台会跳过。PowerShell 的跨平台测试直接调用
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、实机验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-在独立配置和扩展目录中，依次核对取消、首次安装、老版本升级、同版重复执行、保留新版、登录检查和单独确认卸载。安装或升级后，核对清单中的版本、宿主实际加载的版本及标记触发效果。用 `return AdaptiveTheme(// AdaptiveTheme??` 核对行尾进度、取消、接受和撤销。实际验证范围见[盘点](../../项目相关报告/资产盘点.md#verification)。
+在独立配置和扩展目录中，依次核对取消、首次安装、老版本升级、同版重复执行、保留新版、登录检查和单独确认卸载。安装或升级后，核对清单中的版本、宿主实际加载的版本及标记触发效果。用 `return AdaptiveTheme(// AdaptiveTheme??` 核对行尾进度、取消、接受和撤销。实际验证范围见[盘点](../../.项目相关报告/资产盘点.md#verification)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
