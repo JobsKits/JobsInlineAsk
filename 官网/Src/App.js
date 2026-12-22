@@ -100,9 +100,39 @@ for (const button of document.querySelectorAll('[data-platform]')) {
       '需要 PowerShell 5.1 或更高版本。若脚本受限，可在扩展面板选择「从 VSIX 安装」，打开部署目录下公共组件中的 JobsInlineAsk.vsix。'
   }
 }
-const updateJumps = () => { $('aside').hidden = document.documentElement.scrollHeight <= innerHeight + 1 }
-new ResizeObserver(updateJumps).observe(document.body)
-window.addEventListener('resize', updateJumps)
-updateJumps()
+const jumps = $('aside')
+const [up, down] = jumps.querySelectorAll('a')
+const scroller = document.scrollingElement
+const header = document.querySelector('header')
+
+function updateJumps() {
+  const end = scroller.scrollHeight - scroller.clientHeight
+  const focused = document.activeElement
+  jumps.hidden = end <= 1
+  up.hidden = scroller.scrollTop <= 1
+  down.hidden = scroller.scrollTop >= end - 1
+  if (jumps.hidden) return
+  if (focused === up && up.hidden) down.focus({ preventScroll: true })
+  if (focused === down && down.hidden) up.focus({ preventScroll: true })
+}
+
+function layout() {
+  document.documentElement.style.setProperty('--bar-height', header.offsetHeight + 'px')
+  updateJumps()
+}
+
+jumps.addEventListener('click', event => {
+  const link = event.target.closest('a')
+  if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+  event.preventDefault()
+  window.scrollTo({ top: link === up ? 0 : scroller.scrollHeight, behavior: 'instant' })
+  updateJumps()
+})
+const resize = new ResizeObserver(layout)
+resize.observe(header)
+resize.observe(document.body)
+window.addEventListener('resize', layout)
+window.addEventListener('scroll', updateJumps, { passive: true })
+layout()
 initDiagrams()
 keyboard(canvas, fromKeyboard)
