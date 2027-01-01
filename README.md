@@ -27,7 +27,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：139（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：140（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[逐端接入](./.接入示例/README.md) · [接入网页](./.接入示例/index.html) · [接口参考](./.接入示例/api.html)
 
 Jobs Inline Ask 让你在 [**Visual Studio Code**](https://code.visualstudio.com) 里直接提问，把中文解释保留为代码注释。
 
@@ -37,10 +39,10 @@ Jobs Inline Ask 让你在 [**Visual Studio Code**](https://code.visualstudio.com
 
 - **GitHub Pages 官网**　[**https://jobskits.github.io/JobsInlineAsk/**](https://jobskits.github.io/JobsInlineAsk/)
 
-- **[离线预览](./官网/index.html)**　用 [**Three.js**](https://threejs.org/) 键盘试问整行或指定名称，预览、接受或取消示例注释。演示在浏览器本地运行，不调用模型。[数据库与版本](./官网/index.html#databases) · [官网构建与发布](./官网/README.md#pages)
+- **[离线预览](./.官网/index.html)**　用 [**Three.js**](https://threejs.org/) 键盘试问整行或指定名称，预览、接受或取消示例注释。演示在浏览器本地运行，不调用模型。[数据库与版本](./.官网/index.html#databases) · [官网构建与发布](./.官网/README.md#pages)
 - 行尾输入 `// ？？` 问整行，输入 `//trOr？` 或 `// AdaptiveTheme??` 问指定名称。
 - 问号旁显示「请求中 · 3 秒 · Esc 取消」，秒数随等待时间更新。答案出现后按 `Tab` 写入，按 `Esc` 保留原文。
-- **双击安装**。完整解压后进入 [部署](./部署/README.md)，按系统双击 [MacOS 入口](./部署/【MacOS】双击安装（快捷入口）.command) 或 [WindowsOS 入口](./部署/【WindowsOS】双击安装（快捷入口）.cmd)，回车确认。请保留同目录下的系统文件夹和公共组件。
+- **双击安装**。完整解压后进入 [部署](./部署/README.md)，按系统双击 [MacOS 入口](./部署/MacOS/【MacOS】双击安装（快捷入口）.command) 或 [WindowsOS 入口](./部署/WindowsOS/【WindowsOS】双击安装（快捷入口）.cmd)，回车确认。只需保留所用系统的文件夹，单独拷到另一台电脑也可使用。
 
 ```dart
 Text(trOr(TrKeys.initializationFailed, 'Startup failed')), //trOr？
@@ -64,10 +66,10 @@ Text(trOr(TrKeys.initializationFailed, 'Startup failed')), // trOr 在尚未设�
 
 | 系统 | 在部署目录双击 | 操作说明 |
 | --- | --- | --- |
-| MacOS | [【MacOS】双击安装（快捷入口）.command](./部署/【MacOS】双击安装（快捷入口）.command) | [安装、检查和移除](./部署/MacOS/README.md) |
-| WindowsOS | [【WindowsOS】双击安装（快捷入口）.cmd](./部署/【WindowsOS】双击安装（快捷入口）.cmd) | [PowerShell 要求与排错](./部署/WindowsOS/README.md) |
+| MacOS | [【MacOS】双击安装（快捷入口）.command](./部署/MacOS/【MacOS】双击安装（快捷入口）.command) | [安装、检查和移除](./部署/MacOS/README.md) |
+| WindowsOS | [【WindowsOS】双击安装（快捷入口）.cmd](./部署/WindowsOS/【WindowsOS】双击安装（快捷入口）.cmd) | [PowerShell 要求与排错](./部署/WindowsOS/README.md) |
 
-- 安装器核对同一份本地 VSIX 的 SHA-256、扩展标识及版本。首次安装和旧版升级均会回读版本，已装同版或更高版本时保留。
+- 每端安装器都内嵌相同的 VSIX 和发行清单，运行时核对 SHA-256、扩展标识及版本。首次安装和旧版升级均会回读版本，已装同版或更高版本时保留。
 - 安装后检查 [**Codex**](https://openai.com/codex) CLI 和登录。已有可用 CLI 时无需安装 Node.js。未检测到 CLI 且机器已有 npm 时，可另按回车允许全局安装。没登录时可另按回车启动官方登录，选择 ChatGPT。输入其他内容后回车可跳过。
 - 升级后，已有窗口可能仍运行旧代码。请先保存文件、结束调试，再在命令面板执行 `Developer: Reload Window`。已经写好的标记要右键选「解释当前行」，或重新输入最后一个问号。
 
@@ -121,7 +123,7 @@ final name = user?.name ?? '游客';
 
 **无法运行脚本时**
 
-打开扩展面板（MacOS 按 `⇧⌘X`，WindowsOS 按 `Ctrl+Shift+X`），点击「…」→「从 VSIX 安装」，选择[本地安装包](./部署/公共组件/JobsInlineAsk/JobsInlineAsk.vsix)。没有可用的 CLI 时按[官方说明](https://developers.openai.com/codex/cli/)安装并登录。扩展不要求粘贴 Token 或 API Key。
+打开扩展面板（MacOS 按 `⇧⌘X`，WindowsOS 按 `Ctrl+Shift+X`），点击「…」→「从 VSIX 安装」，选择下载包内的 `.发布包/JobsInlineAsk.vsix`。没有可用的 CLI 时按[官方说明](https://developers.openai.com/codex/cli/)安装并登录。扩展不要求粘贴 Token 或 API Key。
 
 扩展先看用户指定的 CLI 绝对路径，再找 PATH、常见安装目录及 OpenAI 官方扩展内的 CLI。WindowsOS 还会查找 npm 对应的原生 `codex.exe`。侧栏聊天与 CLI 登录状态可能不同。插件不直接读取或保管登录凭证。
 
@@ -192,12 +194,12 @@ Text(trOr(TrKeys.initializationFailed, 'Startup failed')),
 
 ## 六、<span id="development">源码、构建和验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[插件说明](./代码/项目代码/VSCode/README.md) · [接入示例](./代码/接入示例/README.md) · [离线测试](./测试/VSCode/README.md) · [双端安装说明](./部署/README.md) · [安装器回归](./测试/安装/README.md) · [需求与范围](./需求/README.md) · [资产盘点与实测](./.项目相关报告/资产盘点.md)
+[插件说明](./项目代码/VSCode/README.md) · [接入示例](./.接入示例/README.md) · [离线测试](./.测试/VSCode/README.md) · [双端安装说明](./部署/README.md) · [安装器回归](./.测试/安装/README.md) · [需求与范围](./.需求/README.md) · [资产盘点与实测](./.项目相关报告/资产盘点.md)
 
-从解压后的工程根目录进入插件工程，用本机 Node.js 和 npm 运行。测试使用内置测试框架，不联网。打包命令通过 npm 获取固定版 `@vscode/vsce`，输出至 `部署/公共组件/JobsInlineAsk/`，并同步生成 `release.json`。开发调试时在编辑器中单独打开 `代码/项目代码/VSCode`，按 `F5`。
+从解压后的工程根目录进入插件工程，用本机 Node.js 和 npm 运行。测试使用内置测试框架，不联网。打包命令通过 npm 获取固定版 `@vscode/vsce`，生成 `.发布包/JobsInlineAsk.vsix` 供手动安装，同时将 VSIX、标识、版本和校验值写入两端安装脚本。开发调试时在编辑器中单独打开 `项目代码/VSCode`，按 `F5`。
 
 ```shell
-cd "代码/项目代码/VSCode"
+cd "项目代码/VSCode"
 npm test
 npm run package
 ```
@@ -208,8 +210,8 @@ MacOS 已实测桌面版安装与升级，Dart 语言服务跨文件定位及模
 
 ### 6.1、<span id="ci-release">持续集成与版本发布</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 推送到 `main` 后，[Pages 工作流](./.github/workflows/Pages.yml)调用 [CI](./.github/workflows/CI.yml) 验收双端安装包，用同一提交的安装包构建官网。浏览器测试通过后自动发布到 [**GitHub Pages**](https://pages.github.com/)。首次启用和手动重发见[官网说明](./官网/README.md#pages)。
-- 其他分支推送、拉取请求和手动运行 CI 只执行插件回归、行尾解析压测及双端安装器测试。MacOS 和 Windows 共用本次新生成的 VSIX，旧安装包不参与打包。
+- 推送到 `main` 后，[Pages 工作流](./.github/workflows/Pages.yml)调用 [CI](./.github/workflows/CI.yml) 验收双端安装包，用同一提交的安装包构建官网。浏览器测试通过后自动发布到 [**GitHub Pages**](https://pages.github.com/)。首次启用和手动重发见[官网说明](./.官网/README.md#pages)。
+- 其他分支推送、拉取请求和手动运行 CI 只执行插件回归、行尾解析压测及双端安装器测试。MacOS 和 Windows 分别内嵌本次新生成的 VSIX，旧安装包不参与打包。
 
 [Release 工作流](./.github/workflows/Release.yml) 在推送版本标签（如 `v1.2.3`）或手动指定同一提交的已有标签时调用完整 CI。所有检查通过后核对双端安装包 `JobsInlineAsk-installers.zip`，生成 `SHA256SUMS` 和 GitHub Release 草稿，待人工发布。详见[分发与验收](./.github/Distribution/README.md)。
 
@@ -235,7 +237,7 @@ flowchart LR
 
 | 工具 | 要求或验证版本 | 用途和依据 |
 | --- | --- | --- |
-| [**Visual Studio Code**](https://code.visualstudio.com) | 最低 1.96.0，实测 1.150.0 | [扩展声明](./代码/项目代码/VSCode/package.json)与[安装接口](https://code.visualstudio.com/docs/configure/command-line) |
+| [**Visual Studio Code**](https://code.visualstudio.com) | 最低 1.96.0，实测 1.150.0 | [扩展声明](./项目代码/VSCode/package.json)与[安装接口](https://code.visualstudio.com/docs/configure/command-line) |
 | [**Codex CLI**](https://developers.openai.com/codex/cli/) | 实测 0.177.4，安装目标未锁版 | 检查临时会话及忽略配置能力，实际模型访问还依赖网络、账号和额度 |
 | Dart Code | 实测 3.148.0，可选 | 名称定位由当前语言服务提供 |
 | MacOS 系统工具 | arm64 实测 | zsh、plutil、unzip、shasum，详见 [MacOS 说明](./部署/MacOS/README.md) |

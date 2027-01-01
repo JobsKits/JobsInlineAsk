@@ -18,7 +18,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-[【MacOS】双击安装（快捷入口）.command](../【MacOS】双击安装（快捷入口）.command) · [接入与校验](../README.md) · [共用安装包](../公共组件/JobsInlineAsk/JobsInlineAsk.vsix)
+[【MacOS】双击安装（快捷入口）.command](./【MacOS】双击安装（快捷入口）.command)。仅复制本文件夹即可使用。安装脚本内嵌 VSIX，解码后核对 SHA-256、标识及版本，结束时移除临时文件。
 
 在访达中双击入口，按回车安装。输入其他内容再回车可取消。脚本会使用 [**Visual Studio Code**](https://code.visualstudio.com/download) 稳定版，支持安装在「应用程序」目录的版本，无需手工添加 `code` 命令。
 
@@ -28,7 +28,7 @@
 
 ```mermaid
 flowchart TD
-    A["双击 .command，回车确认"] --> B["验证本地 VSIX 和编辑器版本"]
+    A["双击 .command，回车确认"] --> B["验证内嵌 VSIX 和编辑器版本"]
     B --> C["安装或保留现有版本，核对结果"]
     C --> D{"CLI 可用并已登录？"}
     D -->|否| E["按提示单独确认安装或登录"]
@@ -45,7 +45,7 @@ flowchart TD
 从本文件所在目录运行以下命令可单独检查。需要移除时，在当前工作区先执行「重置授权」，再将 `--check` 换成 `--uninstall`，按提示输入大写 `YES`。仅自动安装或升级扩展使用 `--yes`，不会代为安装 CLI 或登录。
 
 ```shell
-"../【MacOS】双击安装（快捷入口）.command" --check
+"./【MacOS】双击安装（快捷入口）.command" --check
 ```
 
 [安装脚本](./Install.command)的 `--check` 不写安装日志。退出码 0 表示操作成功，2 表示取消，3 表示已装扩展但 CLI 未就绪，4 表示检查时扩展未装或版本过低。卸载会保留 CLI、账号和已接受的注释。

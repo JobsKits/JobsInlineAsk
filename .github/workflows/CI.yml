@@ -51,7 +51,7 @@ jobs:
       - name: 使用本次验收的双端安装包构建并测试官网
         if: inputs.pages
         shell: bash
-        working-directory: 官网/Src
+        working-directory: .官网/Src
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build -- --pages "$RUNNER_TEMP/pages" --installers "$RUNNER_TEMP/packages/JobsInlineAsk-installers.zip"

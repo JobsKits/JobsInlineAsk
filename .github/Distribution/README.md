@@ -27,14 +27,14 @@
 - 推送 `main` 时，Pages 复用本次 CI 验收通过的双端安装包，重新构建并测试官网，成功后自动部署。
 - 其他分支推送、拉取请求和手动 CI 只执行检查。版本发布流程单独调用 CI，通过后核对资产清单、生成校验和并创建草稿。
 
-`JobsInlineAsk-installers.zip` 包含 MacOS、WindowsOS 双击安装入口和一份共用 VSIX。请保留 `部署/` 完整目录，先安装桌面版 Visual Studio Code 1.96.0 或更高版本。
+`JobsInlineAsk-installers.zip` 包含独立的 MacOS、WindowsOS 安装器。每端都内嵌 VSIX，只需复制相应的系统文件夹。先安装桌面版 Visual Studio Code 1.96.0 或更高版本。
 
 | 系统 | 解压后的入口 |
 | --- | --- |
-| macOS | `部署/【MacOS】双击安装（快捷入口）.command` |
-| Windows | `部署/【WindowsOS】双击安装（快捷入口）.cmd` |
+| macOS | `部署/MacOS/【MacOS】双击安装（快捷入口）.command` |
+| Windows | `部署/WindowsOS/【WindowsOS】双击安装（快捷入口）.cmd` |
 
-在系统提示时先核对来源。也可在编辑器中选择「从 VSIX 安装」，选取 `部署/公共组件/JobsInlineAsk/JobsInlineAsk.vsix`。安装器按同目录 `release.json` 检查标识、版本与摘要。实际问答需要可用的 Codex CLI、账号登录和工作区授权。
+在系统提示时先核对来源。也可在编辑器中选择「从 VSIX 安装」，选取 `.发布包/JobsInlineAsk.vsix`。安装器按内嵌清单 检查标识、版本与摘要。实际问答需要可用的 Codex CLI、账号登录和工作区授权。
 
 ## 二、<span id="verify">从源码验收</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

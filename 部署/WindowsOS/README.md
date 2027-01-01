@@ -18,11 +18,11 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-[【WindowsOS】双击安装（快捷入口）.cmd](../【WindowsOS】双击安装（快捷入口）.cmd) · [接入与校验](../README.md) · [共用安装包](../公共组件/JobsInlineAsk/JobsInlineAsk.vsix)
+[【WindowsOS】双击安装（快捷入口）.cmd](./【WindowsOS】双击安装（快捷入口）.cmd)。仅复制本文件夹即可使用。安装脚本内嵌 VSIX，解码后核对 SHA-256、标识及版本，结束时移除临时文件。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装和首次使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-在文件资源管理器里先全部解压至本地，再双击入口，按回车安装。输入其他内容再回车可取消。需要 [**Visual Studio Code**](https://code.visualstudio.com/download) 稳定版和 Windows PowerShell 5.1。支持用户安装和系统安装，安装器会查找 x64 或 ARM64 对应的原生 `codex.exe`。可在 `jobsInlineAsk.cliPath` 中单独指定原生文件的绝对路径。
+在文件资源管理器里解压 WindowsOS 文件夹至本地，再双击入口，按回车安装。输入其他内容再回车可取消。需要 [**Visual Studio Code**](https://code.visualstudio.com/download) 稳定版和 Windows PowerShell 5.1。支持用户安装和系统安装，安装器会查找 x64 或 ARM64 对应的原生 `codex.exe`。可在 `jobsInlineAsk.cliPath` 中单独指定原生文件的绝对路径。
 
 入口会保留显式执行策略。仅当执行策略全部未配置且默认受限时，才对本次子进程使用 `RemoteSigned`。下载文件仍可能被拦截，此时可使用组织批准的签名版本或从扩展面板「从 VSIX 安装」。日志在 `%TEMP%`，文件名以 `JobsInlineAsk-WindowsOS-` 开头。
 
@@ -30,7 +30,7 @@
 
 ```mermaid
 flowchart TD
-    A["双击 .cmd，回车确认"] --> B["验证本地 VSIX 和编辑器版本"]
+    A["双击 .cmd，回车确认"] --> B["验证内嵌 VSIX 和编辑器版本"]
     B --> C["安装或保留现有版本，核对结果"]
     C --> D{"CLI 可用并已登录？"}
     D -->|否| E["按提示单独确认安装或登录"]
@@ -47,7 +47,7 @@ flowchart TD
 从本文件所在目录打开 PowerShell，运行以下命令可单独检查。需要移除时，在当前工作区先执行「重置授权」，再将 `-Check` 换成 `-Uninstall`，按提示输入大写 `YES`。仅自动安装或升级扩展使用 `-Yes`，不会代为安装 CLI 或登录。
 
 ```powershell
-& '..\【WindowsOS】双击安装（快捷入口）.cmd' -Check
+& '.\【WindowsOS】双击安装（快捷入口）.cmd' -Check
 ```
 
 WindowsOS 安装器已通过 MacOS 上的 PowerShell 隔离测试，Windows 实机的双击、策略和登录流程待核。
